@@ -123,11 +123,7 @@ footer p{margin:4px 0}
     <ol id="dc-steps">
       <li><b>Dec 20</b>Order received</li>
       <li><b>Dec 22</b>Delayed: high holiday volume</li>
-      <li class="later" hidden><b>Apr 10</b>Departed San Francisco, CA (SFO)</li>
-      <li class="later" hidden><b>Apr 10</b>Arrived in Hawaii</li>
-      <li class="later" hidden><b>Apr 10&ndash;18</b>Delivered to: Irene and Minh</li>
     </ol>
-    <p class="twist" id="dc-twist" hidden>Update: it was never a candle kit.</p>
     <button id="huh">Track shipment</button>
     <p class="fine">Questions about your order? Reply to your order confirmation email.</p>
   </div>
@@ -209,11 +205,7 @@ if(seen||location.hash)dc.classList.add('off');else $('huh').focus();
 let stage=0;
 $('huh').onclick=()=>{
  const b=$('huh');
- if(stage===0){
-  stage=1;setTimeout(()=>{$('dc-eta').innerHTML='<s style="color:#9a9a9a;font-weight:500">Jan 8</s> Sat, Apr 10, 2027'},1500);const els=[...dc.querySelectorAll('#dc-steps li.later'),$('dc-twist')];els.forEach(e=>{e.classList.add('pre');e.hidden=false});void dc.offsetHeight;dc.classList.add('tracked');els.forEach((e,i)=>setTimeout(()=>e.classList.remove('pre'),300+i*650));
-  b.disabled=true;b.textContent='Tracking…';
-  setTimeout(()=>{b.disabled=false;b.textContent='So what is it?';b.focus()},3100);
- }else{
+ {
   try{localStorage.setItem('hawaii-decoy','1')}catch(_){}
   dc.querySelector('.box').innerHTML='<div class="kid"><h2>Hawaii.</h2><p class="muted">Eight nights, April 10 to 18. You pick the island.</p><button id="huh2">Show me the islands</button></div>';
   const b2=$('huh2');b2.style.cssText='margin-top:20px;width:100%;min-height:52px;border:0;border-radius:12px;background:#1d1d1f;color:#fff;font:700 16px "DM Sans",sans-serif;cursor:pointer';
