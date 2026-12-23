@@ -67,6 +67,20 @@ footer p{margin:4px 0}
 #decoy h2{font:700 25px/1.2 "DM Sans",system-ui,sans-serif;margin:16px 0 4px}
 #decoy .muted{color:#6b6b6b;font-size:15px;margin:0}
 #decoy .item{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #eee;margin-top:18px;padding-top:14px;font-size:16px}
+#decoy .tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;margin:0}
+#decoy .bar{height:8px;background:#ececec;border-radius:99px;margin-top:18px;overflow:hidden}
+#decoy .bar i{display:block;height:100%;width:22%;background:#e0a100;border-radius:99px;transition:width 2.4s ease,background 2.4s}
+#decoy.tracked .bar i{width:100%;background:#1f9d55}
+#decoy .eta{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:15px;color:#6b6b6b}
+#decoy .eta b{color:#1d1d1f}
+#decoy ol{margin-top:18px;gap:10px}
+#decoy li{grid-template-columns:76px 1fr;font-size:15px}
+#decoy li b{color:#6b6b6b;font-weight:500}
+#decoy .twist{margin:16px 0 0;font-weight:700;font-size:17px}
+#huh:disabled{opacity:.45}
+#decoy [hidden]{display:none!important}
+#decoy li,#decoy .twist{transition:opacity .45s ease,transform .45s ease}
+#decoy .pre{opacity:0;transform:translateY(10px)}
 #decoy .gnote{background:#f6f1e4;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:15px}
 #huh{margin-top:20px;width:100%;min-height:52px;border:0;border-radius:12px;background:#1d1d1f;color:#fff;font:700 16px "DM Sans",sans-serif;cursor:pointer}
 #decoy .kid{text-align:center}
@@ -92,12 +106,20 @@ footer p{margin:4px 0}
 
 <div id="decoy" role="dialog" aria-modal="true" aria-labelledby="dc-h">
   <div class="box">
-    <div class="ok" aria-hidden="true">✓</div>
-    <h2 id="dc-h">Order confirmed</h2>
-    <p class="muted">Your gift is on its way, Irene.</p>
+    <p class="tag">Package tracking</p>
+    <h2 id="dc-h">Running late</h2>
+    <p class="muted">Sorry, Irene. Your gift didn’t make it in time for Christmas.</p>
     <div class="item"><span>Cordless stick vacuum</span><span>× 1</span></div>
-    <div class="gnote">Gift note: “Merry Christmas. You’re welcome.”</div>
-    <button id="huh">Wait. This is a joke, right?</button>
+    <div class="bar"><i></i></div>
+    <div class="eta"><span>Estimated delivery</span><b>April 10, 2027</b></div>
+    <ol id="dc-steps" hidden>
+      <li><b>Dec 25</b>Gift wrapped. Sort of.</li>
+      <li><b>Apr 10</b>Departs San Francisco (SFO)</li>
+      <li><b>Apr 10</b>Lands in Hawaii</li>
+      <li><b>Apr 10–18</b>Delivered to two passengers: you and me</li>
+    </ol>
+    <p class="twist" id="dc-twist" hidden>Update: it was never a vacuum.</p>
+    <button id="huh">Track package</button>
   </div>
 </div>
 
@@ -174,10 +196,19 @@ $('again').onclick=()=>$('reveal').classList.remove('on');
 
 const dc=$('decoy');let seen=null;try{seen=localStorage.getItem('hawaii-decoy')}catch(_){}
 if(seen||location.hash)dc.classList.add('off');else $('huh').focus();
+let stage=0;
 $('huh').onclick=()=>{
- dc.querySelector('.box').innerHTML='<div class="kid"><h2>Kidding.</h2><p class="muted">Your real present is a trip. You get to pick where.</p></div>';
- try{localStorage.setItem('hawaii-decoy','1')}catch(_){}
- const close=()=>dc.classList.add('off');setTimeout(close,2600);dc.onclick=close;
+ const b=$('huh');
+ if(stage===0){
+  stage=1;const els=[...dc.querySelectorAll('#dc-steps li'),$('dc-twist')];els.forEach(e=>e.classList.add('pre'));$('dc-steps').hidden=false;$('dc-twist').hidden=false;void dc.offsetHeight;dc.classList.add('tracked');els.forEach((e,i)=>setTimeout(()=>e.classList.remove('pre'),300+i*650));
+  b.disabled=true;b.textContent='Tracking…';
+  setTimeout(()=>{b.disabled=false;b.textContent='So what is it?';b.focus()},3100);
+ }else{
+  try{localStorage.setItem('hawaii-decoy','1')}catch(_){}
+  dc.querySelector('.box').innerHTML='<div class="kid"><h2>Hawaii.</h2><p class="muted">Eight nights, April 10 to 18. You pick the island.</p><button id="huh2">Show me the islands</button></div>';
+  const b2=$('huh2');b2.style.cssText='margin-top:20px;width:100%;min-height:52px;border:0;border-radius:12px;background:#1d1d1f;color:#fff;font:700 16px "DM Sans",sans-serif;cursor:pointer';
+  b2.focus();b2.onclick=()=>dc.classList.add('off');
+ }
 };
 
 const fromHash=()=>{const i=trips.findIndex(t=>t.id===location.hash.slice(1));if(i>=0)setTimeout(()=>go(i),60)};
