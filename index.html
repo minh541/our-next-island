@@ -79,6 +79,10 @@ footer p{margin:4px 0}
 #decoy li{grid-template-columns:76px 1fr;font-size:15px}
 #decoy li b{color:#6b6b6b;font-weight:500}
 #decoy .twist{margin:16px 0 0;font-weight:700;font-size:17px}
+#decoy .brand{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#1d1d1f;letter-spacing:.03em}
+#decoy .meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#8a8a8a;margin-top:12px}
+#decoy .stages{display:grid;grid-template-columns:repeat(4,1fr);font-size:11px;color:#8a8a8a;margin-top:6px}#decoy .stages span:nth-child(2),#decoy .stages span:nth-child(3){text-align:center}#decoy .stages span:last-child{text-align:right}#decoy .stages span:first-child{color:#1d1d1f;font-weight:700}
+#decoy .fine{font-size:12px;color:#9a9a9a;margin:14px 0 0;text-align:center}
 #huh:disabled{opacity:.45}
 #decoy [hidden]{display:none!important}
 #decoy li,#decoy .twist{transition:opacity .45s ease,transform .45s ease}
@@ -108,20 +112,24 @@ footer p{margin:4px 0}
 
 <div id="decoy" role="dialog" aria-modal="true" aria-labelledby="dc-h">
   <div class="box">
-    <p class="tag">Order status</p>
-    <h2 id="dc-h">Delayed</h2>
-    <p class="muted">Sorry, Irene. Your gift didn’t make it in time for Christmas.</p>
-    <div class="item"><img src="img/candle-kit.jpg" alt=""><div><b>Starter candle making kit</b><span>8.5 oz Nova vessels &amp; lids · Qty 1</span></div></div>
+    <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round"/><path d="M3 7.5 12 12l9-4.5M12 12v9" fill="none" stroke="#1d1d1f" stroke-width="1.8" stroke-linejoin="round"/></svg>Order update</div>
+    <h2 id="dc-h">Your order is delayed</h2>
+    <p class="muted">Hi Irene, we&rsquo;re sorry. Due to high holiday volume, your order won&rsquo;t arrive by December 25. We&rsquo;ll keep you posted as it moves.</p>
+    <div class="meta"><span>Order #CK-48217</span><span>Placed Dec 20, 2026</span></div>
+    <div class="item"><img src="img/candle-kit.jpg" alt=""><div><b>Starter candle making kit</b><span>8.5 oz Nova vessels &amp; lids &middot; Qty 1</span></div></div>
     <div class="bar"><i></i></div>
-    <div class="eta"><span>Estimated delivery</span><b>April 10, 2027</b></div>
-    <ol id="dc-steps" hidden>
-      <li><b>Dec 20</b>Order placed</li>
-      <li><b>Apr 10</b>Departs San Francisco (SFO)</li>
-      <li><b>Apr 10</b>Lands in Hawaii</li>
-      <li><b>Apr 10–18</b>Delivered to two passengers: you and me</li>
+    <div class="stages"><span>Ordered</span><span>Shipped</span><span>Out for delivery</span><span>Delivered</span></div>
+    <div class="eta"><span>Estimated delivery</span><b>Sat, Apr 10, 2027</b></div>
+    <ol id="dc-steps">
+      <li><b>Dec 20</b>Order received</li>
+      <li><b>Dec 22</b>Delayed: high holiday volume</li>
+      <li class="later" hidden><b>Apr 10</b>Departed San Francisco, CA (SFO)</li>
+      <li class="later" hidden><b>Apr 10</b>Arrived in Hawaii</li>
+      <li class="later" hidden><b>Apr 10&ndash;18</b>Delivered to: Irene and Minh</li>
     </ol>
     <p class="twist" id="dc-twist" hidden>Update: it was never a candle kit.</p>
-    <button id="huh">Track it</button>
+    <button id="huh">Track shipment</button>
+    <p class="fine">Questions about your order? Reply to your order confirmation email.</p>
   </div>
 </div>
 
@@ -202,7 +210,7 @@ let stage=0;
 $('huh').onclick=()=>{
  const b=$('huh');
  if(stage===0){
-  stage=1;const els=[...dc.querySelectorAll('#dc-steps li'),$('dc-twist')];els.forEach(e=>e.classList.add('pre'));$('dc-steps').hidden=false;$('dc-twist').hidden=false;void dc.offsetHeight;dc.classList.add('tracked');els.forEach((e,i)=>setTimeout(()=>e.classList.remove('pre'),300+i*650));
+  stage=1;const els=[...dc.querySelectorAll('#dc-steps li.later'),$('dc-twist')];els.forEach(e=>{e.classList.add('pre');e.hidden=false});void dc.offsetHeight;dc.classList.add('tracked');els.forEach((e,i)=>setTimeout(()=>e.classList.remove('pre'),300+i*650));
   b.disabled=true;b.textContent='Tracking…';
   setTimeout(()=>{b.disabled=false;b.textContent='So what is it?';b.focus()},3100);
  }else{
