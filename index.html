@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick our next island</title>
+<meta name="claude:search" content="A gift page for choosing one of three Hawaii trips: Kauai, the Big Island or Oahu, April 10 to 18, 2027. The viewer swipes through three photo cards, each with a theme, three signature moments and the hotel, and taps This one to choose. Looks like a set of vintage travel postcards on a deep ocean ground. A choose-your-own-adventure trip gift.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#06262f;--deep:#041c23;--ink:#f4f1ea;--soft:#b9cfd2;--sun:#ffb347}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow-x:clip}
+.rail{position:relative}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{text-align:center;padding-bottom:8px;background:radial-gradient(120% 80% at 50% 0%,#0c4552 0%,var(--bg) 70%)}
+header p{margin:10px auto 0;max-width:34em;color:var(--soft)}
+h1{font-size:clamp(36px,7vw,56px);font-weight:800}
+.when{display:inline-block;margin-top:18px;padding:8px 16px;border-radius:999px;background:var(--sun);color:#2b1a00;font-weight:700}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px max(5vw,16px) 28px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail::after{content:"";flex:0 0 max(5vw,16px)}
+.card{flex:0 0 min(86vw,400px);scroll-snap-align:center;border-radius:22px;overflow:hidden;background:var(--c);box-shadow:0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;position:relative}
+.card:first-child{margin-left:auto}.card:last-child{margin-right:auto}
+.pic{position:relative;aspect-ratio:4/3.4;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,var(--c) 100%)}
+.name{position:absolute;left:20px;right:20px;bottom:14px;z-index:1}
+.theme{font-weight:700;color:var(--a);font-size:15px}
+.name h2{font-size:clamp(40px,10vw,52px);font-weight:800}
+.body{padding:6px 20px 22px;display:flex;flex-direction:column;gap:16px;flex:1}
+.vibe{font-family:Fraunces,Georgia,serif;font-size:20px;line-height:1.3;margin:0}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+li b{display:block}
+li span{color:var(--soft);font-size:15px}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--a);color:var(--c);display:grid;place-items:center;font-weight:700;font-size:14px}
+.stay{border-top:1px solid rgba(255,255,255,.16);padding-top:14px;font-size:15px;color:var(--soft)}
+.stay b{color:var(--ink);display:block;font-size:16px}
+.pick{margin-top:auto;min-height:52px;border:0;border-radius:14px;background:var(--a);color:var(--c);font:700 17px "DM Sans",sans-serif;cursor:pointer}
+.pick:focus-visible,.nav button:focus-visible,#again:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.chosen .pick{background:var(--ink)}
+.badge{display:none;position:absolute;top:14px;right:14px;z-index:2;background:var(--ink);color:#062a33;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+.chosen .badge{display:block}
+.nav{display:flex;justify-content:center;gap:12px;padding-bottom:8px}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.kauai{--c:#123d2c;--a:#9be37a}
+.big{--c:#1c1311;--a:#ff6a2b}
+.oahu{--c:#0b3550;--a:#5fe0e6}
+footer{text-align:center;color:var(--soft);font-size:13px}
+footer p{margin:4px 0}
+#reveal{position:fixed;inset:0;z-index:10;display:none;place-items:center;text-align:center;padding:24px;background:#000 center/cover no-repeat}
+#reveal.on{display:grid}
+#reveal::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+#reveal div{position:relative;max-width:30em}
+#reveal h2{font-size:clamp(44px,11vw,76px);font-weight:800}
+#reveal p{font-size:19px;margin:14px 0 26px}
+#again{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font:700 16px "DM Sans",sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.rail{scroll-behavior:smooth}#reveal.on div{animation:up .6s ease-out}@keyframes up{from{opacity:0;transform:translateY(16px)}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Pick our next island</h1>
+  <p>Three trips, one week, all planned. Swipe through, then choose the one you want. Wherever you pick, we go.</p>
+  <span class="when">April 10 to 18, 2027</span>
+</header>
+
+<main>
+  <div class="rail" id="rail" aria-label="Three trips"></div>
+  <div class="nav"><button id="prev" aria-label="Previous trip">‹</button><button id="next" aria-label="Next trip">›</button></div>
+</main>
+
+<footer class="band">
+  <p>Photos from Pexels: Roberto Nickson, Jess Loiterton, James Lee, Josh Withers, Stephen Leonardi.</p>
+</footer>
+
+<div id="reveal" role="dialog" aria-modal="true" aria-labelledby="rv-h">
+  <div>
+    <h2 id="rv-h"></h2>
+    <p id="rv-p"></p>
+    <button id="again">Look at the others again</button>
+  </div>
+</div>
+
+<script>
+{
+const trips=[
+ {id:'kauai',cls:'kauai',name:'Kauai',theme:'The Hideaway',img:'img/kauai-1.jpg',bg:'img/kauai-2.jpg',
+  vibe:'Just us, green cliffs and nowhere to be.',
+  moments:[
+   ['A sunset sail along the Nā Pali Coast','Sea cliffs up to 4,000 feet, reachable only by boat or on foot.'],
+   ['Waimea Canyon','The "Grand Canyon of the Pacific": red rock, waterfalls and big lookouts.'],
+   ['Slow mornings in Hanalei','Coffee, the bay, and a north shore town that never hurries.']],
+  stay:['Grand Hyatt Kauai','Oceanfront in Poipu, on the sunny south shore, with a saltwater lagoon.']},
+ {id:'big-island',cls:'big',name:'Big Island',theme:'The Wild One',img:'img/big-1.jpg',bg:'img/big-2.jpg',
+  vibe:'Fire, stars and the ocean after dark.',
+  moments:[
+   ['Swim with manta rays at night','Off the Kona coast, giant mantas glide through the lights below you.'],
+   ['Hawaiʻi Volcanoes National Park','Walk the crater rim and look for the glow of Kīlauea.'],
+   ['Stargazing on Mauna Kea','Sunset above the clouds, then one of the clearest night skies on earth.']],
+  stay:['Waikoloa Beach Marriott','On ʻAnaehoʻomalu Bay: calm water, sea turtles and Kohala Coast sunsets.']},
+ {id:'oahu',cls:'oahu',name:'Oahu',theme:'The Good Life',img:'img/oahu-1.jpg',bg:'img/oahu-2.jpg',
+  vibe:'Beach by day, the best food in Hawaii by night.',
+  moments:[
+   ['Sunrise up Diamond Head','A short climb to the view over all of Waikīkī.'],
+   ['A day on the North Shore','Shrimp trucks, Waimea Bay and sea turtles on the sand.'],
+   ['Lanikai and Kailua','Kayak out to the Mokulua islets from one of Hawaii’s prettiest beaches.']],
+  stay:['Moana Surfrider','Waikīkī’s first hotel, open since 1901, with dinner under the banyan tree.']}
+];
+const $=i=>document.getElementById(i);
+const rail=$('rail');
+rail.innerHTML=trips.map(t=>`
+ <article class="card ${t.cls}" data-trip="${t.id}">
+  <span class="badge">Your pick</span>
+  <div class="pic"><img src="${t.img}" alt="${t.name}"><div class="name"><div class="theme">${t.theme}</div><h2>${t.name}</h2></div></div>
+  <div class="body">
+   <p class="vibe">${t.vibe}</p>
+   <ol>${t.moments.map((m,i)=>`<li><span class="dot">${i+1}</span><div><b>${m[0]}</b><span>${m[1]}</span></div></li>`).join('')}</ol>
+   <div class="stay"><b>Where we’d stay: ${t.stay[0]}</b>${t.stay[1]}</div>
+   <button class="pick" data-id="${t.id}">This one</button>
+  </div>
+ </article>`).join('');
+
+const cards=[...rail.querySelectorAll('.card')];
+let cur=0;
+const go=i=>{cur=Math.max(0,Math.min(cards.length-1,i));const c=cards[cur];rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.clientWidth)/2})};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)cur=cards.indexOf(e.target)}),{root:rail,threshold:[.6]});
+cards.forEach(c=>io.observe(c));
+$('prev').onclick=()=>go(cur-1);
+$('next').onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if($('reveal').classList.contains('on'))return;if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)});
+
+const mark=id=>cards.forEach(c=>c.classList.toggle('chosen',c.dataset.trip===id));
+const show=t=>{
+ $('reveal').style.backgroundImage=`url("${t.bg}")`;
+ $('rv-h').textContent=`${t.name} it is.`;
+ $('rv-p').textContent=`${t.theme}, April 10 to 18, 2027. Pack light, I’ll handle the rest.`;
+ $('reveal').classList.add('on');$('again').focus();
+};
+rail.addEventListener('click',e=>{
+ const b=e.target.closest('.pick');if(!b)return;
+ const t=trips.find(x=>x.id===b.dataset.id);
+ mark(t.id);try{localStorage.setItem('hawaii-pick',t.id)}catch(_){}
+ show(t);
+});
+$('again').onclick=()=>$('reveal').classList.remove('on');
+
+const fromHash=()=>{const i=trips.findIndex(t=>t.id===location.hash.slice(1));if(i>=0)setTimeout(()=>go(i),60)};
+addEventListener('hashchange',fromHash);
+let saved=null;try{saved=localStorage.getItem('hawaii-pick')}catch(_){}
+if(saved)mark(saved);
+if(location.hash)fromHash();else setTimeout(()=>go(0),60);
+}
+</script>
+</body>
+</html>
