@@ -119,7 +119,7 @@ footer p{margin:4px 0}
     <div class="item"><img src="img/candle-kit.jpg" alt=""><div><b>Starter candle making kit</b><span>8.5 oz Nova vessels &amp; lids &middot; Qty 1</span></div></div>
     <div class="bar"><i></i></div>
     <div class="stages"><span>Ordered</span><span>Shipped</span><span>Out for delivery</span><span>Delivered</span></div>
-    <div class="eta"><span>Estimated delivery</span><b>Sat, Apr 10, 2027</b></div>
+    <div class="eta"><span>Estimated delivery</span><b id="dc-eta">Fri, Jan 8, 2027</b></div>
     <ol id="dc-steps">
       <li><b>Dec 20</b>Order received</li>
       <li><b>Dec 22</b>Delayed: high holiday volume</li>
@@ -210,7 +210,7 @@ let stage=0;
 $('huh').onclick=()=>{
  const b=$('huh');
  if(stage===0){
-  stage=1;const els=[...dc.querySelectorAll('#dc-steps li.later'),$('dc-twist')];els.forEach(e=>{e.classList.add('pre');e.hidden=false});void dc.offsetHeight;dc.classList.add('tracked');els.forEach((e,i)=>setTimeout(()=>e.classList.remove('pre'),300+i*650));
+  stage=1;setTimeout(()=>{$('dc-eta').innerHTML='<s style="color:#9a9a9a;font-weight:500">Jan 8</s> Sat, Apr 10, 2027'},1500);const els=[...dc.querySelectorAll('#dc-steps li.later'),$('dc-twist')];els.forEach(e=>{e.classList.add('pre');e.hidden=false});void dc.offsetHeight;dc.classList.add('tracked');els.forEach((e,i)=>setTimeout(()=>e.classList.remove('pre'),300+i*650));
   b.disabled=true;b.textContent='Tracking…';
   setTimeout(()=>{b.disabled=false;b.textContent='So what is it?';b.focus()},3100);
  }else{
