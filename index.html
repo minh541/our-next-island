@@ -66,7 +66,9 @@ footer p{margin:4px 0}
 #decoy .ok{width:46px;height:46px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:700}
 #decoy h2{font:700 25px/1.2 "DM Sans",system-ui,sans-serif;margin:16px 0 4px}
 #decoy .muted{color:#6b6b6b;font-size:15px;margin:0}
-#decoy .item{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #eee;margin-top:18px;padding-top:14px;font-size:16px}
+#decoy .item{display:flex;align-items:center;gap:14px;border-top:1px solid #eee;margin-top:18px;padding-top:14px;font-size:16px}
+#decoy .item img{width:72px;height:90px;object-fit:cover;border-radius:10px;background:#f1e3c6;flex:none}
+#decoy .item b{display:block;font-weight:700}#decoy .item span{display:block;color:#6b6b6b;font-size:14px;margin-top:2px}
 #decoy .tag{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;margin:0}
 #decoy .bar{height:8px;background:#ececec;border-radius:99px;margin-top:18px;overflow:hidden}
 #decoy .bar i{display:block;height:100%;width:22%;background:#e0a100;border-radius:99px;transition:width 2.4s ease,background 2.4s}
@@ -106,20 +108,20 @@ footer p{margin:4px 0}
 
 <div id="decoy" role="dialog" aria-modal="true" aria-labelledby="dc-h">
   <div class="box">
-    <p class="tag">Package tracking</p>
-    <h2 id="dc-h">Running late</h2>
+    <p class="tag">Order status</p>
+    <h2 id="dc-h">Delayed</h2>
     <p class="muted">Sorry, Irene. Your gift didn’t make it in time for Christmas.</p>
-    <div class="item"><span>Cordless stick vacuum</span><span>× 1</span></div>
+    <div class="item"><img src="img/candle-kit.jpg" alt=""><div><b>Starter candle making kit</b><span>8.5 oz Nova vessels &amp; lids · Qty 1</span></div></div>
     <div class="bar"><i></i></div>
     <div class="eta"><span>Estimated delivery</span><b>April 10, 2027</b></div>
     <ol id="dc-steps" hidden>
-      <li><b>Dec 25</b>Gift wrapped. Sort of.</li>
+      <li><b>Dec 20</b>Order placed</li>
       <li><b>Apr 10</b>Departs San Francisco (SFO)</li>
       <li><b>Apr 10</b>Lands in Hawaii</li>
       <li><b>Apr 10–18</b>Delivered to two passengers: you and me</li>
     </ol>
-    <p class="twist" id="dc-twist" hidden>Update: it was never a vacuum.</p>
-    <button id="huh">Track package</button>
+    <p class="twist" id="dc-twist" hidden>Update: it was never a candle kit.</p>
+    <button id="huh">Track it</button>
   </div>
 </div>
 
